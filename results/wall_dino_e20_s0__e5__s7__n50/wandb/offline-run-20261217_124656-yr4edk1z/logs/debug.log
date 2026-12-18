@@ -1,0 +1,23 @@
+2026-12-17 12:46:56,682 INFO    MainThread:26466 [wandb_setup.py:_flush():76] Configure stats pid to 26466
+2026-12-17 12:46:56,682 INFO    MainThread:26466 [wandb_setup.py:_flush():76] Loading settings from /home/student/.config/wandb/settings
+2026-12-17 12:46:56,682 INFO    MainThread:26466 [wandb_setup.py:_flush():76] Loading settings from /home/student/dinowm/results_cap/runs/wall_dino_e20_s0__e5__s7__n50/wandb/settings
+2026-12-17 12:46:56,682 INFO    MainThread:26466 [wandb_setup.py:_flush():76] Loading settings from environment variables: {'mode': 'offline', '_require_service': 'True'}
+2026-12-17 12:46:56,682 WARNING MainThread:26466 [wandb_setup.py:_flush():76] Could not save program above cwd: /home/student/dinowm/dino_wm/plan.py
+2026-12-17 12:46:56,682 INFO    MainThread:26466 [wandb_setup.py:_flush():76] Inferring run settings from compute environment: {'program_relpath': None, 'program': '/home/student/dinowm/dino_wm/plan.py'}
+2026-12-17 12:46:56,682 INFO    MainThread:26466 [wandb_init.py:_log_setup():461] Logging user logs to /home/student/dinowm/results_cap/runs/wall_dino_e20_s0__e5__s7__n50/wandb/offline-run-20261217_124656-yr4edk1z/logs/debug.log
+2026-12-17 12:46:56,682 INFO    MainThread:26466 [wandb_init.py:_log_setup():462] Logging internal logs to /home/student/dinowm/results_cap/runs/wall_dino_e20_s0__e5__s7__n50/wandb/offline-run-20261217_124656-yr4edk1z/logs/debug-internal.log
+2026-12-17 12:46:56,682 INFO    MainThread:26466 [wandb_init.py:init():495] calling init triggers
+2026-12-17 12:46:56,682 INFO    MainThread:26466 [wandb_init.py:init():498] wandb.init called with sweep_config: {}
+config: {'ckpt_base_path': '/home/student/dinowm/ckpts', 'model_name': 'wall_dino_e20_s0', 'model_epoch': 5, 'seed': 7, 'n_evals': 50, 'goal_source': 'random_state', 'goal_H': 5, 'n_plot_samples': 10, 'debug_dset_init': False, 'objective': {'_target_': 'planning.objectives.create_objective_fn', 'alpha': 1, 'base': 2, 'mode': 'last'}, 'planner': {'_target_': 'planning.mpc.MPCPlanner', 'max_iter': 5, 'n_taken_actions': 5, 'sub_planner': {'target': 'planning.cem.CEMPlanner', 'horizon': 5, 'topk': 30, 'num_samples': 300, 'var_scale': 1, 'opt_steps': 10, 'eval_every': 1}, 'name': 'mpc_cem'}, 'saved_folder': '/home/student/dinowm/results_cap/runs/wall_dino_e20_s0__e5__s7__n50', 'wandb_logging': True}
+2026-12-17 12:46:56,683 INFO    MainThread:26466 [wandb_init.py:init():548] starting backend
+2026-12-17 12:46:56,683 INFO    MainThread:26466 [wandb_init.py:init():552] setting up manager
+2026-12-17 12:46:56,685 INFO    MainThread:26466 [backend.py:_multiprocessing_setup():97] multiprocessing start_methods=fork,spawn,forkserver, using: spawn
+2026-12-17 12:46:56,686 INFO    MainThread:26466 [wandb_init.py:init():558] backend started and connected
+2026-12-17 12:46:56,688 INFO    MainThread:26466 [wandb_init.py:init():636] updated telemetry
+2026-12-17 12:46:56,689 INFO    MainThread:26466 [wandb_init.py:init():700] starting run threads in backend
+2026-12-17 12:47:01,792 INFO    MainThread:26466 [wandb_run.py:_console_start():1962] atexit reg
+2026-12-17 12:47:01,792 INFO    MainThread:26466 [wandb_run.py:_redirect():1820] redirect: SettingsConsole.WRAP_RAW
+2026-12-17 12:47:01,793 INFO    MainThread:26466 [wandb_run.py:_redirect():1885] Wrapping output streams.
+2026-12-17 12:47:01,793 INFO    MainThread:26466 [wandb_run.py:_redirect():1907] Redirects installed.
+2026-12-17 12:47:01,793 INFO    MainThread:26466 [wandb_init.py:init():732] run started, returning control to user process
+2026-12-17 14:11:14,348 WARNING MsgRouterThr:26466 [router.py:message_loop():76] message_loop has been closed
