@@ -1,83 +1,79 @@
-# DINO-WM Wall encoder ablation (patch vs CLS)
+# DINO-WM on Wall: patch features vs the CLS token
 
-**Claim:** DINOv2 *patch* features beat the global *CLS* token for planning on Wall.
-Paper Table 2: patch **0.96** vs CLS **0.58** success rate (50 start/goal pairs, MPC-CEM).
+This is a small replication of one result from DINO-WM (Zhou et al., *DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning*, ICML 2025), done for a course project.
 
-The released checkpoint was trained for 100 epochs, and we can't afford that. So we train **both** encoders
-with the same short schedule (same seed, data split and settings) and compare them at matched epochs.
+The review paper we used is Li et al., *A Comprehensive Survey on World Models for Embodied AI* (arXiv 2510.16732). It sorts world models by how they represent space, and puts DINO-WM in the "spatial latent grid" group. That choice is exactly what we test here: a world model built on DINOv2 **patch** features (a grid of vectors) against the same model built on the single **CLS** token (one global vector).
+
+## The claim
+
+In the paper's Table 2, on the Wall environment, the patch model reaches a 0.96 planning success rate and the CLS model 0.58. We wanted to see whether that gap holds up when we train both models ourselves.
+
+## What we did
+
+- We trained two world models from scratch on the authors' public Wall dataset: one on patch features, one on the CLS token. Both use the same seed and the same settings from the paper (H=1, frameskip 5, batch 32, paper learning rates).
+- We trained for 20 epochs instead of the paper's ~100, because that is what we could fit overnight. Checkpoints were saved at epochs 5, 10, 15 and 20.
+- We turned the image decoder off for both models. Planning only uses the latent states, so the decoder isn't needed, and dropping it saves a lot of compute.
+- We evaluated with the paper's planner (MPC with CEM) on 50 start/goal pairs, with three seeds (99, 7, 13).
+- We stopped MPC after 5 rounds. The default config keeps replanning until every pair succeeds, and memory grows each round, so an uncapped run can go on for a very long time or crash. Both models get the same cap.
+
+Hardware: two lab desktops, each with one RTX 4500 Ada (24 GB), running Ubuntu 22.04 under WSL. One desktop trained and evaluated the CLS model, the other the patch model.
+
+## Results
+
+Success rate after 5 MPC rounds, 50 pairs per run.
+
+| Model | Epoch | Seed 99 | Seed 7 | Seed 13 | Mean |
+|---|---|---|---|---|---|
+| Patch | 5 | 0.86 | 0.92 | 0.74 | **0.84** |
+| Patch | 10 | 0.86 | 0.90 | 0.94 | **0.90** |
+| Patch | 20 | 0.86 | 0.88 | 0.96 | **0.90** |
+| CLS | 5 | 0.14 | 0.22 | 0.14 | **0.17** |
+| CLS | 10 | 0.26 | 0.18 | 0.24 | **0.23** |
+| CLS | 20 | 0.30 | 0.26 | 0.14 | **0.23** |
+
+For reference, the authors' released patch checkpoint (100 epochs) reached 0.54, 0.88 and 0.92 after rounds 1, 2 and 3, then ran out of GPU memory in round 4.
+
+**Takeaway:** the direction of the paper's result holds clearly. The patch model is far ahead of the CLS model at every checkpoint, and after 20 epochs it is already close to the paper's 0.96. Our CLS model scores lower than the paper's 0.58. Two likely reasons are the shorter training and the 5-round cap, but we did not test either.
+
+A side note: a CLS evaluation run took about 15 minutes, a patch run about 85. The patch model predicts a whole grid of features per frame, so planning with it costs more.
+
+## Data and checkpoints
+
+- Wall dataset (from the DINO-WM authors): [OSF dataset link]
+- Our trained models, as .tar.gz (both encoders, epochs 5/10/15/20): [DRIVE LINK: checkpoints]
+- Per-run results: the `results/` folder, one folder per run. Each `logs.json` has `mpc/success_rate` for every MPC round.
 
 ## Files
-| file | what |
+
+| File | What it does |
 |---|---|
-| `config.sh` | paths (edit `WORK` if you like; default `~/dinowm`) |
-| `setup.sh` | clone repo, conda env, Wall data (1.7 GB), released ckpts (0.95 GB) |
-| `train.sh dino\|dino_cls` | train one model; ckpts at epochs 5/10/15/20 |
-| `eval.sh` | plan with every ckpt × seed, write `results/results.csv` + `summary.csv` |
-| `collect.py`, `fix_data_path.py` | helpers called by the scripts |
+| `config.sh` | Paths used by every script (default work folder `~/dinowm`) |
+| `setup.sh` | Clones the DINO-WM repo, builds the conda env, downloads the Wall data and the authors' checkpoint |
+| `train.sh dino` / `train.sh dino_cls` | Trains one model (patch or CLS), saving checkpoints every 5 epochs |
+| `eval.sh` | Runs planning for each checkpoint and seed |
+| `collect.py` | Gathers all runs into one CSV |
+| `fix_data_path.py` | Small helper used by setup |
+| `windows/` | PowerShell versions of the scripts for native Windows. We wrote these first but ended up using WSL, so they were not used for the results. |
 
-## Steps (both desktops unless noted)
+## How to run it
+
 ```bash
-nvidia-smi                       # need an NVIDIA GPU, driver >= 530 (CUDA 12.1 wheels)
-bash setup.sh                    # ~20-40 min, mostly the conda env
-SMOKE=1 bash train.sh dino_cls   # 1 epoch on 20 trajectories: catches crashes before the overnight run
+bash setup.sh                              # one time, ~20-40 min
+bash train.sh dino_cls                     # desktop A (overnight)
+bash train.sh dino                         # desktop B (overnight)
+MODELS=wall_dino_cls_e20_s0 PLAN_ARGS="planner.max_iter=5" bash eval.sh   # desktop A
+MODELS=wall_dino_e20_s0     PLAN_ARGS="planner.max_iter=5" bash eval.sh   # desktop B
 ```
-0. **Sanity check (either desktop):** released patch model should score about 0.96.
-   `MODELS=wall SEEDS=99 bash eval.sh`
-1. **Overnight training:**
-   Desktop A: `nohup bash train.sh dino_cls > A.out 2>&1 &`
-   Desktop B: `nohup bash train.sh dino     > B.out 2>&1 &`
-   Check the time of epoch 1 in the log (tqdm). If 20 epochs won't fit before morning, restart with `EPOCHS=10`.
-   The value must be the same on both desktops.
-2. **Eval** (split the work: one model per desktop):
-   A: `MODELS=wall_dino_cls_e20_s0 bash eval.sh`
-   B: `MODELS=wall_dino_e20_s0 bash eval.sh`
-   Defaults: epochs `5 10 20`, seeds `99 7 13`, 50 evals each. Override with `EPOCHS_LIST="10 20" SEEDS=99`.
-   Copy B's `results/runs/*` into A's `results/runs/`, then run `python collect.py ~/dinowm/results ~/dinowm/ckpts`
-   for the combined CSV.
 
-## Notes / choices to mention in the talk
-- **Only change vs paper: the epoch count.** Everything else follows the paper's Wall setup: H=1, frameskip 5, batch 32, paper LRs.
-- **Decoder is off** (`has_decoder=False`). Planning uses latent states only, and in the paper the decoder's gradients
-  don't reach the predictor anyway. Dropping it saves a lot of compute and is identical for both models.
-  To match the paper exactly, use `DECODER=True`.
-- **MuJoCo is not needed.** `setup.sh` makes the PointMaze import optional, a one-line try/except in `env/__init__.py`.
-- **wandb runs offline**, so no account is needed.
-- **Resuming:** rerunning `train.sh` with the same name resumes from `model_latest.pth`, but it then trains
-  EPOCHS *more* epochs. Delete `ckpts/outputs/<name>` to start clean.
-- **Eval seeds:** `plan.py` uses `seed*n+1` per episode, so different seeds give mostly different start/goal pairs.
+`eval.sh` uses epochs 5, 10, 20 and seeds 99, 7, 13 by default. Copy both desktops' `results/runs/` into one folder and run `python collect.py <results> <ckpts>` to get the combined table.
 
-## Optional second claim (eval-only, released ckpt)
-Table 10, Wall: open-loop CEM **0.74** vs MPC **0.96**. MPC is step 0 above. For CEM:
-`RESULTS=~/dinowm/results_cem MODELS=wall SEEDS=99 PLAN_CFG=plan.yaml PLAN_ARGS="planner=cem goal_source=random_state" bash eval.sh`
-(The repo doesn't record which exact settings produced Table 10's CEM number. Report this as "our CEM config".)
+## Fixes we had to make
 
-## Not verified
-I checked config names, paths and checkpoint naming against the repo's `main` branch, but I haven't run any of this.
-I had no GPU. The things most likely to need a fix:
-- the folder layout inside the OSF zips (`setup.sh` tries to locate it);
-- the conda env solve on your machine.
+The original repo didn't run as-is on our machines. These are the changes:
 
-## Windows (native PowerShell, no WSL): `windows/` folder
-Run from an **Anaconda PowerShell Prompt**, in the `windows` folder:
-```powershell
-powershell -ExecutionPolicy Bypass -File setup.ps1
-powershell -ExecutionPolicy Bypass -File train.ps1 dino_cls -Smoke      # crash test
-powershell -ExecutionPolicy Bypass -File eval.ps1 -Models wall -Seeds 99   # sanity, expect ~0.96
-powershell -ExecutionPolicy Bypass -File train.ps1 dino_cls   # desktop A  (B: dino)
-powershell -ExecutionPolicy Bypass -File eval.ps1 -Models wall_dino_cls_e20_s0
-```
-Windows pitfalls the scripts already handle:
-- **Conda env:** `environment.yaml` is Linux-only (pinned Linux builds, MuJoCo, TensorFlow). Setup builds a minimal Python 3.9 env instead.
-  If you hit `ModuleNotFoundError: X`, run `conda run -n dino_wm pip install X`.
-- **Torch:** installs the official cu121 wheel. Driver 596 / CUDA 13.2 can run it, and the Ada GPU is supported.
-- **SLURM launcher:** the repo's configs default to it, so every command adds `hydra/launcher=basic`. The `submitit` import is made optional.
-- **Paths:** use `C:/dinowm` with forward slashes and quoted Hydra values. Don't put the work folder in OneDrive.
-- **DataLoader workers:** Windows *spawns* workers and copies the in-memory Wall dataset into each one, so `num_workers=2` (repo default is 16).
-  If it hangs or runs out of RAM, set `$NUM_WORKERS = 0` in `config.ps1`.
-- **MuJoCo/rendering:** not needed. Wall renders with numpy/torch, and the PointMaze import is made optional.
-- **Overnight:** set the PC to never sleep and pause Windows Update. Lock the screen, but don't sign out.
-
-## GPU: RTX 4500 Ada, 24 GB
-- **Memory isn't the limit.** Batch 32 with a frozen ViT-S and a 19M-param predictor uses only a few GB.
-- **Don't raise the batch size.** The paper's learning rates are tuned for 32, and changing it adds a confound.
-- **Spend spare time on more epochs instead,** for example `-Epochs 30` on both desktops. Decide after timing epoch 1.
+- Installed `cmake build-essential linux-libc-dev unzip` with apt.
+- Pinned the DINOv2 torch hub code to commit `e1277af`, the last one that works with Python 3.9.
+- `train.py`: `save_ckpt` skips the decoder optimizer when the decoder is off.
+- `plan.py`: `load_ckpt` skips the decoder when it is `None`.
+- Set `num_workers=2` for the data loader. The default (16) used up the 15 GB of RAM in WSL.
+- Made the PointMaze import optional, so MuJoCo isn't needed for Wall.
