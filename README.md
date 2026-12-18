@@ -39,7 +39,7 @@ A side note: a CLS evaluation run took about 15 minutes, a patch run about 85. T
 
 ## Data and checkpoints
 
-- Wall dataset (from the DINO-WM authors): [OSF dataset link]
+- Wall dataset (from the DINO-WM authors, `wall_single.zip`, 1.7 GB): [OSF](https://osf.io/bmw48/?view_only=a56a296ce3b24cceaf408383a175ce28)
 - Our trained models, as .tar.gz (both encoders, epochs 5/10/15/20): [DRIVE LINK: checkpoints]
 - Per-run results: the `results/` folder, one folder per run. Each `logs.json` has `mpc/success_rate` for every MPC round.
 
