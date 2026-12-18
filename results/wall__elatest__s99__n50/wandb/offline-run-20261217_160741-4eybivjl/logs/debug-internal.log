@@ -1,0 +1,175 @@
+2026-12-17 16:07:41,113 INFO    StreamThr :28242 [internal.py:wandb_internal():90] W&B internal server running at pid: 28242, started at: 2026-12-17 16:07:41.112089
+2026-12-17 16:07:41,116 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: status
+2026-12-17 16:07:41,118 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: status
+2026-12-17 16:07:41,120 INFO    WriterThread:28242 [datastore.py:open_for_write():75] open: /home/student/dinowm/results_cap/runs/wall__elatest__s99__n50/wandb/offline-run-20261217_160741-4eybivjl/run-4eybivjl.wandb
+2026-12-17 16:07:41,126 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: run_start
+2026-12-17 16:07:41,149 DEBUG   HandlerThread:28242 [meta.py:__init__():35] meta init
+2026-12-17 16:07:41,149 DEBUG   HandlerThread:28242 [meta.py:__init__():50] meta init done
+2026-12-17 16:07:41,149 DEBUG   HandlerThread:28242 [meta.py:probe():216] probe
+2026-12-17 16:07:41,186 DEBUG   HandlerThread:28242 [git.py:repo():40] git repository is invalid
+2026-12-17 16:07:41,186 DEBUG   HandlerThread:28242 [meta.py:_save_pip():54] save pip
+2026-12-17 16:07:41,187 DEBUG   HandlerThread:28242 [meta.py:_save_pip():68] save pip done
+2026-12-17 16:07:41,187 DEBUG   HandlerThread:28242 [meta.py:_save_conda():75] save conda
+2026-12-17 16:07:46,013 DEBUG   HandlerThread:28242 [meta.py:_save_conda():85] save conda done
+2026-12-17 16:07:46,013 DEBUG   HandlerThread:28242 [meta.py:probe():254] probe done
+2026-12-17 16:09:36,992 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:09:44,137 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:11:23,275 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:11:27,553 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:13:06,942 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:13:11,246 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:14:50,599 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:14:54,946 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:16:34,373 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:16:38,819 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:18:18,223 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:18:22,599 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:20:02,086 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:20:06,581 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:21:46,017 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:21:50,323 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:23:29,789 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:23:34,080 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:25:13,539 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:25:17,991 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:25:24,437 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:27:04,119 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:27:08,869 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:28:48,295 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:28:52,687 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:30:32,109 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:30:36,443 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:32:15,916 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:32:20,381 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:33:59,855 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:34:04,118 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:35:44,116 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:35:48,303 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:37:27,766 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:37:32,020 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:39:11,418 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:39:15,806 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:40:55,156 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:40:59,418 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:42:39,145 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:42:43,534 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:43:09,402 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:48:06,676 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:48:17,198 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:53:16,010 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:53:26,521 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:58:25,519 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 16:58:35,884 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:03:34,642 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:03:45,017 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:08:43,954 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:08:54,267 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:13:53,393 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:14:03,907 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:19:02,620 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:19:13,198 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:24:12,076 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:24:22,487 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:29:21,449 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:29:31,954 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:34:30,855 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:34:41,281 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:42:20,891 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:51:49,721 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 17:52:01,335 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:01:25,981 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:01:36,215 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:10:59,672 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:11:10,281 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:20:32,067 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:20:42,758 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:30:14,775 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:30:25,687 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:39:57,116 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:40:07,722 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:49:29,472 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:49:40,036 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:59:02,110 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 18:59:12,798 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 19:08:34,933 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 19:08:45,608 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 19:18:07,433 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 19:18:18,161 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: partial_history
+2026-12-17 19:21:05,458 DEBUG   SenderThread:28242 [sender.py:send():302] send: exit
+2026-12-17 19:21:05,459 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: poll_exit
+2026-12-17 19:21:05,460 INFO    SenderThread:28242 [sender.py:send_exit():438] handling exit code: 1
+2026-12-17 19:21:05,468 INFO    SenderThread:28242 [sender.py:send_exit():440] handling runtime: 11604
+2026-12-17 19:21:05,470 INFO    SenderThread:28242 [sender.py:_save_file():1156] saving file wandb-summary.json with policy end
+2026-12-17 19:21:05,470 INFO    SenderThread:28242 [sender.py:send_exit():446] send defer
+2026-12-17 19:21:05,471 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: poll_exit
+2026-12-17 19:21:05,472 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: defer
+2026-12-17 19:21:05,472 INFO    HandlerThread:28242 [handler.py:handle_request_defer():164] handle defer: 0
+2026-12-17 19:21:05,472 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: defer
+2026-12-17 19:21:05,474 INFO    SenderThread:28242 [sender.py:send_request_defer():455] handle sender defer: 0
+2026-12-17 19:21:05,474 INFO    SenderThread:28242 [sender.py:transition_state():459] send defer: 1
+2026-12-17 19:21:05,475 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: defer
+2026-12-17 19:21:05,475 INFO    HandlerThread:28242 [handler.py:handle_request_defer():164] handle defer: 1
+2026-12-17 19:21:05,486 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: defer
+2026-12-17 19:21:05,486 INFO    SenderThread:28242 [sender.py:send_request_defer():455] handle sender defer: 1
+2026-12-17 19:21:05,486 INFO    SenderThread:28242 [sender.py:transition_state():459] send defer: 2
+2026-12-17 19:21:05,487 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: defer
+2026-12-17 19:21:05,487 INFO    HandlerThread:28242 [handler.py:handle_request_defer():164] handle defer: 2
+2026-12-17 19:21:05,487 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: defer
+2026-12-17 19:21:05,487 INFO    SenderThread:28242 [sender.py:send_request_defer():455] handle sender defer: 2
+2026-12-17 19:21:05,487 INFO    SenderThread:28242 [sender.py:transition_state():459] send defer: 3
+2026-12-17 19:21:05,487 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: defer
+2026-12-17 19:21:05,487 INFO    HandlerThread:28242 [handler.py:handle_request_defer():164] handle defer: 3
+2026-12-17 19:21:05,488 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: defer
+2026-12-17 19:21:05,488 INFO    SenderThread:28242 [sender.py:send_request_defer():455] handle sender defer: 3
+2026-12-17 19:21:05,488 INFO    SenderThread:28242 [sender.py:transition_state():459] send defer: 4
+2026-12-17 19:21:05,488 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: defer
+2026-12-17 19:21:05,488 INFO    HandlerThread:28242 [handler.py:handle_request_defer():164] handle defer: 4
+2026-12-17 19:21:05,489 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: defer
+2026-12-17 19:21:05,489 INFO    SenderThread:28242 [sender.py:send_request_defer():455] handle sender defer: 4
+2026-12-17 19:21:05,489 INFO    SenderThread:28242 [sender.py:transition_state():459] send defer: 5
+2026-12-17 19:21:05,489 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: defer
+2026-12-17 19:21:05,489 INFO    HandlerThread:28242 [handler.py:handle_request_defer():164] handle defer: 5
+2026-12-17 19:21:05,489 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: defer
+2026-12-17 19:21:05,489 INFO    SenderThread:28242 [sender.py:send_request_defer():455] handle sender defer: 5
+2026-12-17 19:21:05,489 INFO    SenderThread:28242 [sender.py:transition_state():459] send defer: 6
+2026-12-17 19:21:05,489 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: defer
+2026-12-17 19:21:05,489 INFO    HandlerThread:28242 [handler.py:handle_request_defer():164] handle defer: 6
+2026-12-17 19:21:05,489 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: defer
+2026-12-17 19:21:05,490 INFO    SenderThread:28242 [sender.py:send_request_defer():455] handle sender defer: 6
+2026-12-17 19:21:05,490 INFO    SenderThread:28242 [sender.py:transition_state():459] send defer: 7
+2026-12-17 19:21:05,490 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: defer
+2026-12-17 19:21:05,490 INFO    HandlerThread:28242 [handler.py:handle_request_defer():164] handle defer: 7
+2026-12-17 19:21:05,490 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: defer
+2026-12-17 19:21:05,490 INFO    SenderThread:28242 [sender.py:send_request_defer():455] handle sender defer: 7
+2026-12-17 19:21:05,490 INFO    SenderThread:28242 [sender.py:transition_state():459] send defer: 8
+2026-12-17 19:21:05,490 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: defer
+2026-12-17 19:21:05,490 INFO    HandlerThread:28242 [handler.py:handle_request_defer():164] handle defer: 8
+2026-12-17 19:21:05,490 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: defer
+2026-12-17 19:21:05,490 INFO    SenderThread:28242 [sender.py:send_request_defer():455] handle sender defer: 8
+2026-12-17 19:21:05,490 INFO    SenderThread:28242 [sender.py:transition_state():459] send defer: 9
+2026-12-17 19:21:05,490 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: defer
+2026-12-17 19:21:05,491 INFO    HandlerThread:28242 [handler.py:handle_request_defer():164] handle defer: 9
+2026-12-17 19:21:05,491 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: defer
+2026-12-17 19:21:05,491 INFO    SenderThread:28242 [sender.py:send_request_defer():455] handle sender defer: 9
+2026-12-17 19:21:05,491 INFO    SenderThread:28242 [sender.py:transition_state():459] send defer: 10
+2026-12-17 19:21:05,491 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: defer
+2026-12-17 19:21:05,491 INFO    HandlerThread:28242 [handler.py:handle_request_defer():164] handle defer: 10
+2026-12-17 19:21:05,491 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: defer
+2026-12-17 19:21:05,491 INFO    SenderThread:28242 [sender.py:send_request_defer():455] handle sender defer: 10
+2026-12-17 19:21:05,491 INFO    SenderThread:28242 [sender.py:transition_state():459] send defer: 11
+2026-12-17 19:21:05,492 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: defer
+2026-12-17 19:21:05,492 INFO    HandlerThread:28242 [handler.py:handle_request_defer():164] handle defer: 11
+2026-12-17 19:21:05,492 DEBUG   SenderThread:28242 [sender.py:send():302] send: final
+2026-12-17 19:21:05,492 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: defer
+2026-12-17 19:21:05,492 INFO    SenderThread:28242 [sender.py:send_request_defer():455] handle sender defer: 11
+2026-12-17 19:21:05,576 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: poll_exit
+2026-12-17 19:21:05,576 DEBUG   SenderThread:28242 [sender.py:send_request():316] send_request: poll_exit
+2026-12-17 19:21:05,682 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: sampled_history
+2026-12-17 19:21:05,691 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: get_summary
+2026-12-17 19:21:05,696 INFO    MainThread:28242 [wandb_run.py:_footer_history_summary_info():3305] rendering history
+2026-12-17 19:21:05,700 INFO    MainThread:28242 [wandb_run.py:_footer_history_summary_info():3337] rendering summary
+2026-12-17 19:21:05,703 DEBUG   HandlerThread:28242 [handler.py:handle_request():141] handle_request: shutdown
+2026-12-17 19:21:05,704 INFO    HandlerThread:28242 [handler.py:finish():810] shutting down handler
+2026-12-17 19:21:06,493 INFO    WriterThread:28242 [datastore.py:close():279] close: /home/student/dinowm/results_cap/runs/wall__elatest__s99__n50/wandb/offline-run-20261217_160741-4eybivjl/run-4eybivjl.wandb
+2026-12-17 19:21:06,578 INFO    SenderThread:28242 [sender.py:finish():1312] shutting down sender
+2026-12-17 19:21:06,735 INFO    MainThread:28242 [internal.py:handle_exit():80] Internal process exited

@@ -1,0 +1,27 @@
+{
+    "os": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.9.19",
+    "heartbeatAt": "2026-12-17T14:00:09.138677",
+    "startedAt": "2026-12-17T14:00:09.080928",
+    "docker": null,
+    "gpu": "NVIDIA RTX 4500 Ada Generation",
+    "gpu_count": 1,
+    "cpu_count": 32,
+    "cuda": null,
+    "args": [
+        "--config-name",
+        "plan_wall.yaml",
+        "planner.max_iter=5",
+        "model_name=wall_dino_cls_e20_s0",
+        "model_epoch=5",
+        "seed=13",
+        "n_evals=50",
+        "ckpt_base_path=/home/student/dinowm/ckpts",
+        "hydra.run.dir=/home/student/dinowm/results_cap/runs/wall_dino_cls_e20_s0__e5__s13__n50"
+    ],
+    "state": "running",
+    "program": "/home/student/dinowm/dino_wm/plan.py",
+    "host": "DESKTOP-P6FHOJG",
+    "username": "student",
+    "executable": "/home/student/miniconda3/envs/dino_wm/bin/python"
+}

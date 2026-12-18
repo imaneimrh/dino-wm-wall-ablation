@@ -1,0 +1,6 @@
+- planner.max_iter=5
+- model_name=wall_dino_cls_e20_s0
+- model_epoch=20
+- seed=7
+- n_evals=50
+- ckpt_base_path=/home/student/dinowm/ckpts
