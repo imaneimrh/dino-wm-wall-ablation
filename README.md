@@ -1,5 +1,7 @@
 # DINO-WM on Wall: patch features vs the CLS token
 
+Imane Imrharn and Zyad Fri
+
 This is a small replication of one result from DINO-WM (Zhou et al., *DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning*, ICML 2025), done for a course project.
 
 The review paper we used is Li et al., *A Comprehensive Survey on World Models for Embodied AI* (arXiv 2510.16732). It sorts world models by how they represent space, and puts DINO-WM in the "spatial latent grid" group. That choice is exactly what we test here: a world model built on DINOv2 **patch** features (a grid of vectors) against the same model built on the single **CLS** token (one global vector).
