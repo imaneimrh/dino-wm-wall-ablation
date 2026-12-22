@@ -33,7 +33,7 @@ Success rate after 5 MPC rounds, 50 pairs per run.
 | CLS | 10 | 0.26 | 0.18 | 0.24 | **0.23** |
 | CLS | 20 | 0.30 | 0.26 | 0.14 | **0.23** |
 
-For reference, the authors' released patch checkpoint (100 epochs) reached 0.54, 0.88 and 0.92 after rounds 1, 2 and 3, then ran out of GPU memory in round 4.
+For reference, the authors' released patch checkpoint (epoch 65) reached 0.54, 0.88 and 0.92 after rounds 1, 2 and 3, then ran out of GPU memory in round 4.
 
 **Takeaway:** the direction of the paper's result holds clearly. The patch model is far ahead of the CLS model at every checkpoint, and after 20 epochs it is already close to the paper's 0.96. Our CLS model scores lower than the paper's 0.58. Two likely reasons are the shorter training and the 5-round cap, but we did not test either.
 
@@ -42,7 +42,7 @@ A side note: a CLS evaluation run took about 15 minutes, a patch run about 85. T
 ## Data and checkpoints
 
 - Wall dataset (from the DINO-WM authors, `wall_single.zip`, 1.7 GB): [OSF](https://osf.io/bmw48/?view_only=a56a296ce3b24cceaf408383a175ce28)
-- Our trained models, as .tar.gz (both encoders, epochs 5/10/15/20): [DRIVE LINK: checkpoints]
+- Our trained models, as .tar.gz (epochs 5/10/15/20): [patch model](https://drive.google.com/file/d/1b3iP2EBMfhRfBHGA57-6MdH2686HNT6-/view?usp=sharing), [CLS model](https://drive.google.com/file/d/1wVCIqHQc8I2k-OFYC7RLakXJB1IJTS8r/view?usp=sharing)
 - Per-run results: the `results/` folder, one folder per run. Each `logs.json` has `mpc/success_rate` for every MPC round.
 
 ## Files
